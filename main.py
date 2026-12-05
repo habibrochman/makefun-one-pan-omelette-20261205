@@ -20,7 +20,16 @@ VARIATIONS: (1) Spanish — chorizo for 'nduja, manchego for ricotta, paprika fo
 TIPS: (1) Pull it a beat early — the eggs finish on the plate, never in the pan. (2) Lid on 20 sec: steam sets the top, base never overcooks. (3) Room-temp eggs whisk smooth."""
 
 
+def validate(text: str) -> None:
+    """Gate: /output/entry.txt must be UTF-8, 1-1000 chars, not whitespace-only."""
+    if not (1 <= len(text) <= 1000):
+        raise ValueError(f"entry length {len(text)} outside gate 1-1000 chars")
+    if not text.strip():
+        raise ValueError("entry is whitespace-only")
+
+
 def main() -> None:
+    validate(ENTRY)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
     print(f"wrote /output/entry.txt ({len(ENTRY)} chars)")
